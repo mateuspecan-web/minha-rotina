@@ -240,6 +240,27 @@ label.f{display:grid;gap:5px;font-size:13px;color:var(--mut)}
 .ac{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--s1);display:grid;gap:6px}
 .ac .bdg{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
 .ac.lock{opacity:.6}
+.ms{padding:10px 0;border-bottom:1px solid var(--line)}
+.ms:last-of-type{border-bottom:0}
+.ms .mi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--s2);color:var(--mut);flex:none}
+.ms.ok .mi{background:var(--acc);color:#06121f}
+.ms.ok b{color:var(--acc)}
+.baus{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.bauc{display:grid;justify-items:center;gap:6px;padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:var(--s2);text-align:center;color:var(--ink);transition:border-color .15s;animation:bob 2.4s ease-in-out infinite}
+.bauc:hover{border-color:var(--warn)}
+.bauc.raro{border-color:color-mix(in srgb,var(--blue) 60%,var(--line));box-shadow:0 0 18px color-mix(in srgb,var(--blue) 25%,transparent)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.bauanim{display:grid;place-items:center;padding:6px 0 0}
+.bauanim svg{animation:shake .6s ease-in-out 2}
+.bauanim .lid{transform-box:fill-box;transform-origin:0% 100%;animation:abre .55s 1.25s cubic-bezier(.3,1.5,.5,1) forwards}
+.bauanim .brilho{opacity:0;animation:fade2 .6s 1.35s forwards}
+.bauc .brilho{display:none}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+@keyframes abre{to{transform:translate(-4px,-16px) rotate(-14deg)}}
+@keyframes fade2{to{opacity:1}}
+.premio{text-align:center;opacity:0;animation:fadeup .5s 1.6s forwards;display:grid;gap:4px;padding-bottom:4px}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.premio b{font-size:28px;color:var(--warn)}
 .ac.lock .bdg{background:var(--s2);color:var(--mut)}
 .rw{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--s1)}
 .rw+.rw{margin-top:8px}
@@ -344,6 +365,10 @@ const IP = {
   fogo: '<path d="M12 21c-4 0-7-3-7-7 0-4 4-6 4-11 3 2 5 5 5 8 1-1 2-2 2-4 2 2 3 4 3 7 0 4-3 7-7 7z"/>',
   moeda: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.5 9.5c-.4-1-1.3-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2-2.3-.6-2.6-1.6"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  raio: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+  bau: '<path d="M4 10a8 5 0 0 1 16 0v9H4z"/><path d="M4 12h16M12 11v4"/>',
+  escudo: '<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+  missao: '<path d="M5 4v17M5 4h11l-2 4 2 4H5"/>',
   mais: '<path d="M12 5v14M5 12h14"/>',
   editar: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
   lixo: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
@@ -383,7 +408,8 @@ const DEF = {
     livre: { nome: 'Livre e FIFA', cor: '#d35d6e' }, foco: { nome: 'Foco', cor: '#5fd3c8' }
   },
   pomodoro: { foco: 25, curta: 5, longa: 15, ciclos: 4, auto: false },
-  semanas: {}, semanaPadrao: 'A', conquistas: {}, cronometro: null, inicio: ''
+  semanas: {}, semanaPadrao: 'A', conquistas: {}, cronometro: null, inicio: '',
+  itens: { escudos: 0, boosts: 0, escudosUsados: {}, boostAtivo: '' }, baus: [], escudoCheck: ''
 };
 const SEED = {"Rotina": [{"id": "r01", "dias": "3,4,5", "semana": "AB", "inicio": "05:40", "fim": "06:10", "titulo": "Passeio com o Luke", "categoria": "luke", "xp": "10", "nota": "Podcast em inglês no fone.", "ativo": "sim"}, {"id": "r02", "dias": "2", "semana": "AB", "inicio": "05:50", "fim": "06:10", "titulo": "Passeio curto com o Luke", "categoria": "luke", "xp": "10", "nota": "Dia seguinte ao Rotary: passeio de 15 min.", "ativo": "sim"}, {"id": "r03", "dias": "1", "semana": "AB", "inicio": "06:20", "fim": "06:50", "titulo": "Café da manhã", "categoria": "ref", "xp": "5", "nota": "", "ativo": "sim"}, {"id": "r04", "dias": "2,3,4,5", "semana": "AB", "inicio": "06:30", "fim": "07:00", "titulo": "Café da manhã", "categoria": "ref", "xp": "5", "nota": "", "ativo": "sim"}, {"id": "r05", "dias": "1,2,3,4,5", "semana": "AB", "inicio": "07:20", "fim": "11:00", "titulo": "Trabalho (manhã)", "categoria": "trab", "xp": "10", "nota": "", "ativo": "sim"}, {"id": "r06", "dias": "1,2,3,4,5", "semana": "AB", "inicio": "11:00", "fim": "12:00", "titulo": "Almoço no mercado", "categoria": "ref", "xp": "5", "nota": "", "ativo": "sim"}, {"id": "r07", "dias": "1,3,4,5", "semana": "AB", "inicio": "12:00", "fim": "12:25", "titulo": "Lição da Open English", "categoria": "ingles", "xp": "20", "nota": "", "ativo": "sim"}, {"id": "r08", "dias": "2", "semana": "AB", "inicio": "12:00", "fim": "12:25", "titulo": "Descanso de 20 min", "categoria": "livre", "xp": "5", "nota": "Compensa a noite do Rotary.", "ativo": "sim"}, {"id": "r09", "dias": "1,2,3,4,5", "semana": "AB", "inicio": "12:30", "fim": "18:00", "titulo": "Trabalho (tarde)", "categoria": "trab", "xp": "10", "nota": "Café da tarde no mercado, 15h30.", "ativo": "sim"}, {"id": "r10", "dias": "1", "semana": "AB", "inicio": "18:15", "fim": "18:55", "titulo": "Corrida leve com o Luke", "categoria": "corrida", "xp": "25", "nota": "Ritmo de conversa. Cansado? Troque por um passeio.", "ativo": "sim"}, {"id": "r11", "dias": "1", "semana": "AB", "inicio": "19:30", "fim": "22:30", "titulo": "Rotary: reunião", "categoria": "rotary", "xp": "15", "nota": "", "ativo": "sim"}, {"id": "r12", "dias": "1", "semana": "AB", "inicio": "23:05", "fim": "23:15", "titulo": "Deitar", "categoria": "sono", "xp": "15", "nota": "", "ativo": "sim"}, {"id": "r13", "dias": "2,4", "semana": "AB", "inicio": "18:15", "fim": "19:15", "titulo": "Musculação: superior", "categoria": "treino", "xp": "20", "nota": "", "ativo": "sim"}, {"id": "r14", "dias": "3,5", "semana": "AB", "inicio": "18:15", "fim": "19:15", "titulo": "Musculação: pernas", "categoria": "treino", "xp": "20", "nota": "", "ativo": "sim"}, {"id": "r15", "dias": "2,3,4", "semana": "AB", "inicio": "19:50", "fim": "20:50", "titulo": "Jantar", "categoria": "ref", "xp": "5", "nota": "", "ativo": "sim"}, {"id": "r16", "dias": "2", "semana": "AB", "inicio": "20:50", "fim": "21:50", "titulo": "Inglês: aula ao vivo de conversação", "categoria": "ingles", "xp": "25", "nota": "", "ativo": "sim"}, {"id": "r17", "dias": "3", "semana": "AB", "inicio": "20:50", "fim": "21:50", "titulo": "Inglês: aula ao vivo clássica", "categoria": "ingles", "xp": "25", "nota": "Coloque uniformes e kits de treino na máquina às 19h30.", "ativo": "sim"}, {"id": "r18", "dias": "4", "semana": "AB", "inicio": "20:50", "fim": "21:50", "titulo": "Rotary: projetos e mensagens", "categoria": "rotary", "xp": "15", "nota": "", "ativo": "sim"}, {"id": "r19", "dias": "2,3,4", "semana": "AB", "inicio": "21:50", "fim": "22:05", "titulo": "Casa: louça, roupa, mochila e painel", "categoria": "casa", "xp": "5", "nota": "", "ativo": "sim"}, {"id": "r20", "dias": "2,3,4", "semana": "AB", "inicio": "22:15", "fim": "22:25", "titulo": "Deitar", "categoria": "sono", "xp": "15", "nota": "", "ativo": "sim"}, {"id": "r21", "dias": "5", "semana": "AB", "inicio": "20:00", "fim": "23:00", "titulo": "Noite com a Ana", "categoria": "pessoas", "xp": "10", "nota": "", "ativo": "sim"}, {"id": "r22", "dias": "5", "semana": "AB", "inicio": "23:00", "fim": "23:10", "titulo": "Deitar", "categoria": "sono", "xp": "15", "nota": "", "ativo": "sim"}, {"id": "r23", "dias": "6", "semana": "AB", "inicio": "06:45", "fim": "07:15", "titulo": "Passeio com o Luke", "categoria": "luke", "xp": "10", "nota": "Com a Ana, se ela topar.", "ativo": "sim"}, {"id": "r24", "dias": "6", "semana": "AB", "inicio": "07:15", "fim": "07:45", "titulo": "Café da manhã com a Ana", "categoria": "pessoas", "xp": "5", "nota": "", "ativo": "sim"}, {"id": "r25", "dias": "6", "semana": "AB", "inicio": "08:15", "fim": "09:15", "titulo": "Musculação: superior", "categoria": "treino", "xp": "20", "nota": "", "ativo": "sim"}, {"id": "r26", "dias": "6", "semana": "AB", "inicio": "09:50", "fim": "11:20", "titulo": "Inglês: 2 lições + aula ao vivo", "categoria": "ingles", "xp": "30", "nota": "", "ativo": "sim"}, {"id": "r27", "dias": "6", "semana": "AB", "inicio": "11:20", "fim": "12:00", "titulo": "Limpeza da casa", "categoria": "casa", "xp": "10", "nota": "Varrer, pano e banheiro.", "ativo": "sim"}, {"id": "r28", "dias": "6", "semana": "AB", "inicio": "12:00", "fim": "13:00", "titulo": "Almoço", "categoria": "ref", "xp": "5", "nota": "", "ativo": "sim"}, {"id": "r29", "dias": "6", "semana": "A", "inicio": "13:20", "fim": "20:30", "titulo": "Trabalho", "categoria": "trab", "xp": "10", "nota": "Compras de refeições às 20h15.", "ativo": "sim"}, {"id": "r30", "dias": "6", "semana": "A", "inicio": "20:45", "fim": "23:00", "titulo": "Noite com a Ana", "categoria": "pessoas", "xp": "10", "nota": "", "ativo": "sim"}, {"id": "r31", "dias": "6", "semana": "A", "inicio": "23:00", "fim": "23:10", "titulo": "Deitar", "categoria": "sono", "xp": "15", "nota": "", "ativo": "sim"}, {"id": "r32", "dias": "6", "semana": "B", "inicio": "13:00", "fim": "14:00", "titulo": "FIFA", "categoria": "livre", "xp": "5", "nota": "", "ativo": "sim"}, {"id": "r33", "dias": "6", "semana": "B", "inicio": "14:00", "fim": "18:00", "titulo": "Amigos", "categoria": "pessoas", "xp": "15", "nota": "", "ativo": "sim"}, {"id": "r34", "dias": "6", "semana": "B", "inicio": "19:00", "fim": "21:45", "titulo": "Noite com a Ana", "categoria": "pessoas", "xp": "10", "nota": "", "ativo": "sim"}, {"id": "r35", "dias": "6", "semana": "B", "inicio": "22:00", "fim": "22:10", "titulo": "Deitar", "categoria": "sono", "xp": "15", "nota": "Domingo começa às 5h.", "ativo": "sim"}, {"id": "r36", "dias": "7", "semana": "A", "inicio": "07:15", "fim": "07:45", "titulo": "Café da manhã com a Ana", "categoria": "pessoas", "xp": "5", "nota": "", "ativo": "sim"}, {"id": "r37", "dias": "7", "semana": "A", "inicio": "08:15", "fim": "09:15", "titulo": "Corrida longa com o Luke", "categoria": "corrida", "xp": "30", "nota": "No verão, só se estiver fresco. Leve água.", "ativo": "sim"}, {"id": "r38", "dias": "7", "semana": "A", "inicio": "10:00", "fim": "11:00", "titulo": "FIFA", "categoria": "livre", "xp": "5", "nota": "", "ativo": "sim"}, {"id": "r39", "dias": "7", "semana": "A", "inicio": "11:00", "fim": "12:00", "titulo": "Roupas: lavar, estender e dobrar", "categoria": "casa", "xp": "10", "nota": "", "ativo": "sim"}, {"id": "r40", "dias": "7", "semana": "A", "inicio": "12:00", "fim": "13:00", "titulo": "Almoço", "categoria": "ref", "xp": "5", "nota": "", "ativo": "sim"}, {"id": "r41", "dias": "7", "semana": "A", "inicio": "13:00", "fim": "17:00", "titulo": "Amigos", "categoria": "pessoas", "xp": "15", "nota": "", "ativo": "sim"}, {"id": "r42", "dias": "7", "semana": "A", "inicio": "17:00", "fim": "18:30", "titulo": "Inglês: 2 lições + aula ao vivo", "categoria": "ingles", "xp": "30", "nota": "", "ativo": "sim"}, {"id": "r43", "dias": "7", "semana": "A", "inicio": "18:30", "fim": "18:45", "titulo": "Planejar a semana e revisar o painel", "categoria": "casa", "xp": "10", "nota": "", "ativo": "sim"}, {"id": "r44", "dias": "7", "semana": "B", "inicio": "05:15", "fim": "05:35", "titulo": "Café da manhã", "categoria": "ref", "xp": "5", "nota": "", "ativo": "sim"}, {"id": "r45", "dias": "7", "semana": "B", "inicio": "05:50", "fim": "13:30", "titulo": "Trabalho", "categoria": "trab", "xp": "10", "nota": "Compras de refeições às 13h15.", "ativo": "sim"}, {"id": "r46", "dias": "7", "semana": "B", "inicio": "13:45", "fim": "14:45", "titulo": "Almoço", "categoria": "ref", "xp": "5", "nota": "", "ativo": "sim"}, {"id": "r47", "dias": "7", "semana": "B", "inicio": "14:45", "fim": "15:15", "titulo": "Cochilo", "categoria": "livre", "xp": "5", "nota": "", "ativo": "sim"}, {"id": "r48", "dias": "7", "semana": "B", "inicio": "15:15", "fim": "15:45", "titulo": "Roupas na máquina", "categoria": "casa", "xp": "5", "nota": "", "ativo": "sim"}, {"id": "r49", "dias": "7", "semana": "B", "inicio": "16:15", "fim": "17:00", "titulo": "Corrida leve com o Luke", "categoria": "corrida", "xp": "25", "nota": "", "ativo": "sim"}, {"id": "r50", "dias": "7", "semana": "B", "inicio": "17:20", "fim": "18:05", "titulo": "Inglês leve: 1 lição + vídeo", "categoria": "ingles", "xp": "15", "nota": "", "ativo": "sim"}, {"id": "r51", "dias": "7", "semana": "B", "inicio": "18:05", "fim": "18:45", "titulo": "Planejar a semana e revisar o painel", "categoria": "casa", "xp": "10", "nota": "", "ativo": "sim"}, {"id": "r52", "dias": "7", "semana": "AB", "inicio": "19:00", "fim": "22:00", "titulo": "Noite com a Ana", "categoria": "pessoas", "xp": "10", "nota": "", "ativo": "sim"}, {"id": "r53", "dias": "7", "semana": "AB", "inicio": "22:40", "fim": "22:50", "titulo": "Deitar", "categoria": "sono", "xp": "15", "nota": "", "ativo": "sim"}], "Tarefas": [{"id": "t01", "titulo": "Ver nível e unidade atuais na Open English", "notas": "Passar o resultado para recalcular a previsão de junho.", "prioridade": "1", "prazo": "2026-12-09", "categoria": "ingles", "tags": "inglês", "subtarefas": "[]", "status": "aberta", "criada": "2026-12-07", "concluida": "", "xp": ""}, {"id": "t02", "titulo": "Fazer o teste EF SET", "notas": "Teste gratuito, para ter uma medida fora da Open English.", "prioridade": "1", "prazo": "2026-12-13", "categoria": "ingles", "tags": "inglês", "subtarefas": "[]", "status": "aberta", "criada": "2026-12-07", "concluida": "", "xp": ""}, {"id": "t03", "titulo": "Pedir 3 camisas de uniforme a mais", "notas": "Com 6 camisas, a lavagem de quarta deixa de ser obrigatória.", "prioridade": "2", "prazo": "2026-12-11", "categoria": "trab", "tags": "roupas", "subtarefas": "[]", "status": "aberta", "criada": "2026-12-07", "concluida": "", "xp": ""}, {"id": "t04", "titulo": "Comprar 3 kits de treino", "notas": "Só depois de ter 6 camisas de uniforme.", "prioridade": "3", "prazo": "", "categoria": "treino", "tags": "roupas", "subtarefas": "[{\"t\": \"Camisetas dry\", \"d\": false}, {\"t\": \"Bermudas\", \"d\": false}, {\"t\": \"Meias\", \"d\": false}]", "status": "aberta", "criada": "2026-12-07", "concluida": "", "xp": ""}, {"id": "t05", "titulo": "Marcar dentista e check-up", "notas": "Sábado da semana B, de manhã.", "prioridade": "3", "prazo": "2027-01-15", "categoria": "casa", "tags": "saúde", "subtarefas": "[]", "status": "aberta", "criada": "2026-12-07", "concluida": "", "xp": ""}], "Recompensas": [{"id": "w01", "titulo": "1h extra de FIFA", "custo": "300", "icone": "game", "criada": "2026-12-07"}, {"id": "w02", "titulo": "Folga de treino sem culpa", "custo": "500", "icone": "rest", "criada": "2026-12-07"}, {"id": "w03", "titulo": "Jantar especial com a Ana", "custo": "800", "icone": "heart", "criada": "2026-12-07"}, {"id": "w04", "titulo": "Tênis de corrida novo", "custo": "5000", "icone": "shoe", "criada": "2026-12-07"}]};
 const THEMES = {
@@ -464,13 +490,15 @@ const xpTotal = () => S.xp.reduce((a, x) => a + num(x.xp), 0);
 const coins = () => xpTotal() - S.res.reduce((a, r) => a + num(r.custo), 0);
 const lvlInfo = xp => { let L = 1, need = 100, base = 0; while (xp >= base + need) { base += need; L++; need = 100 + (L - 1) * 50; } return { L, into: xp - base, need, pct: Math.round((xp - base) / need * 100) }; };
 const titulo = L => TITULOS.filter(t => L >= t[0]).pop()[1];
-const streak = () => {
-  const ini = inicioApp(); let d = new Date(); let n = 0;
-  if (dayStats(ymd(d)).pct < 80) d = addD(d, -1);
-  while (ymd(d) >= ini && dayStats(ymd(d)).pct >= 80) { n++; d = addD(d, -1); }
-  return n;
-};
-const bestStreak = () => { const ini = pd(inicioApp()); let best = 0, run = 0; for (let d = ini; ymd(d) <= today(); d = addD(d, 1)) { if (dayStats(ymd(d)).pct >= 80) { run++; best = Math.max(best, run); } else if (ymd(d) !== today()) run = 0; } return best; };
+const itens = () => cfg('itens');
+const dayOk = (ds, it) => dayStats(ds).pct >= 80 || !!((it || itens()).escudosUsados || {})[ds];
+const streakFrom = d0 => { const ini = inicioApp(), it = itens(); let d = new Date(d0), n = 0; while (ymd(d) >= ini && dayOk(ymd(d), it)) { n++; d = addD(d, -1); } return n; };
+const streak = () => { let d = new Date(); if (!dayOk(ymd(d))) d = addD(d, -1); return streakFrom(d); };
+const multInfo = () => { const s = streak(); return s >= 30 ? 2 : s >= 14 ? 1.5 : s >= 7 ? 1.25 : s >= 3 ? 1.1 : 1; };
+const boostHoje = () => itens().boostAtivo === today();
+const xMult = () => multInfo() * (boostHoje() ? 2 : 1);
+const fmtX = m => 'x' + String(Math.round(m * 100) / 100).replace('.', ',');
+const bestStreak = () => { const ini = pd(inicioApp()), it = itens(); let best = 0, run = 0; for (let d = ini; ymd(d) <= today(); d = addD(d, 1)) { if (dayOk(ymd(d), it)) { run++; best = Math.max(best, run); } else if (ymd(d) !== today()) run = 0; } return best; };
 
 const award = (ref, origem, desc, xp, quiet) => {
   if (!xp || S.xp.some(x => x.id === ref)) return;
@@ -478,7 +506,8 @@ const award = (ref, origem, desc, xp, quiet) => {
   const row = { id: ref, data: today(), origem, descricao: desc, xp };
   S.xp.push(row); put('XP', row);
   const depois = lvlInfo(xpTotal()).L;
-  if (depois > antes && !quiet) setTimeout(() => { sound('nivel'); confetti(); toast('Nível ' + depois + ' alcançado', 'Você agora é ' + titulo(depois) + '.'); }, 450);
+  if (depois > antes) { addChest('nivel:' + depois, depois % 5 === 0 ? 'raro' : 'comum', 'Nível ' + depois);
+    if (!quiet) setTimeout(() => { sound('nivel'); confetti(); toast('Nível ' + depois + ' alcançado', 'Você agora é ' + titulo(depois) + ' e ganhou um baú.'); }, 450); }
 };
 const revoke = ref => { const i = S.xp.findIndex(x => x.id === ref); if (i < 0) return; S.xp.splice(i, 1); del('XP', ref); };
 
@@ -498,8 +527,19 @@ const ACH = [
   { id: 'horas', n: '50 horas medidas', d: '50h registradas no rastreador', ic: 'alvo', alvo: 50, p: () => Math.floor(S.tempo.reduce((a, t) => a + num(t.minutos), 0) / 60) },
   { id: 'tarefas', n: 'Lista zerada', d: '50 tarefas concluídas', ic: 'tarefas', alvo: 50, p: () => S.tar.filter(t => t.status === 'feita').length },
   { id: 'nivel5', n: 'Nível 5', d: 'Alcance o nível 5', ic: 'premios', alvo: 5, p: () => lvlInfo(xpTotal()).L },
-  { id: 'nivel10', n: 'Nível 10', d: 'Alcance o nível 10', ic: 'premios', alvo: 10, p: () => lvlInfo(xpTotal()).L }
+  { id: 'nivel10', n: 'Nível 10', d: 'Alcance o nível 10', ic: 'premios', alvo: 10, p: () => lvlInfo(xpTotal()).L },
+  { id: 'perfeito5', n: 'Cinco estrelas', d: '5 dias perfeitos', ic: 'estrela', alvo: 5, p: () => cntRef('dia:') },
+  { id: 'perfeito20', n: 'Perfeccionista', d: '20 dias perfeitos', ic: 'estrela', alvo: 20, p: () => cntRef('dia:') },
+  { id: 'missoes30', n: 'Caçador de missões', d: '30 missões diárias cumpridas', ic: 'missao', alvo: 30, p: () => cntRef('missao:') },
+  { id: 'desafios10', n: 'Dono da semana', d: '10 desafios semanais cumpridos', ic: 'alvo', alvo: 10, p: () => cntRef('desafio:') },
+  { id: 'baus10', n: 'Colecionador', d: 'Abra 10 baús', ic: 'bau', alvo: 10, p: () => cfg('baus').filter(b => b.aberto).length },
+  { id: 'resgate1', n: 'Merecido', d: 'Resgate sua primeira recompensa', ic: 'presente', alvo: 1, p: () => S.res.filter(r => !String(r.titulo).startsWith('Item:')).length },
+  { id: 'cofrinho', n: 'Cofrinho', d: 'Junte 1.000 moedas de uma vez', ic: 'moeda', alvo: 1000, p: () => Math.max(0, coins()) },
+  { id: 'p1', n: 'Apaga-incêndio', d: '20 tarefas urgentes (P1) concluídas', ic: 'tarefas', alvo: 20, p: () => S.tar.filter(t => t.status === 'feita' && num(t.prioridade) === 1).length },
+  { id: 'pomodoro100', n: 'Monge do foco', d: '100 pomodoros completos', ic: 'foco', alvo: 100, p: () => S.tempo.filter(t => t.tipo === 'pomodoro').length },
+  { id: 'nivel20', n: 'Nível 20', d: 'Alcance o nível 20', ic: 'premios', alvo: 20, p: () => lvlInfo(xpTotal()).L }
 ];
+const cntRef = pre => S.xp.filter(x => String(x.id).startsWith(pre)).length;
 const checkAch = () => {
   const got = cfg('conquistas'); let mudou = false;
   ACH.forEach(a => { if (!got[a.id] && a.p() >= a.alvo) { got[a.id] = today(); mudou = true;
@@ -507,18 +547,128 @@ const checkAch = () => {
     award('conq:' + a.id, 'conquista', a.n, 100, true); } });
   if (mudou) setCfg('conquistas', got);
 };
+/* ---------- missões, desafios, baús e itens ---------- */
+const hashStr = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const rng = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const pick = (arr, n, seed) => { const r = rng(hashStr(seed)), a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); };
+const isLukeR = r => r.categoria === 'luke' || /luke/i.test(r.titulo || '');
+const blocosDe = (ds, f) => blocksFor(ds).filter(f);
+const todosFeitos = (ds, f) => { const b = blocosDe(ds, f); return b.length > 0 && b.every(r => isChk(ds, r.id)) ? 1 : 0; };
+const tempoDia = ds => S.tempo.filter(t => String(t.inicio).startsWith(ds));
+const tarDia = ds => S.tar.filter(t => t.status === 'feita' && String(t.concluida).startsWith(ds));
+const ehTreino = r => r.categoria === 'treino' || r.categoria === 'corrida';
+const MISSOES = [
+  { id: 'manha', n: 'Manhã produtiva', d: 'Conclua 3 blocos antes do meio-dia', xp: 30, alvo: 3, p: ds => S.chk.filter(c => c.data === ds && String(c.hora).slice(0, 10) === ds && tmin(String(c.hora).slice(11)) < 720).length },
+  { id: 'pomo2', n: 'Dois focos', d: 'Complete 2 pomodoros', xp: 30, alvo: 2, p: ds => tempoDia(ds).filter(t => t.tipo === 'pomodoro').length },
+  { id: 'foco60', n: 'Uma hora medida', d: 'Registre 60 min no rastreador ou no pomodoro', xp: 30, alvo: 60, fmt: v => dur(v), p: ds => tempoDia(ds).reduce((a, t) => a + num(t.minutos), 0) },
+  { id: 'tarefas2', n: 'Risque da lista', d: 'Conclua 2 tarefas', xp: 25, alvo: 2, p: ds => tarDia(ds).length },
+  { id: 'alta', n: 'O que importa primeiro', d: 'Conclua 1 tarefa P1 ou P2', xp: 35, alvo: 1, p: ds => tarDia(ds).filter(t => num(t.prioridade) <= 2).length },
+  { id: 'treino', n: 'Corpo em dia', d: 'Conclua o treino ou a corrida do dia', xp: 30, alvo: 1, ok: ds => blocosDe(ds, ehTreino).length > 0, p: ds => todosFeitos(ds, ehTreino) },
+  { id: 'ingles', n: 'Rumo ao B1', d: 'Conclua todo o inglês do dia', xp: 30, alvo: 1, ok: ds => blocosDe(ds, r => r.categoria === 'ingles').length > 0, p: ds => todosFeitos(ds, r => r.categoria === 'ingles') },
+  { id: 'luke', n: 'O Luke agradece', d: 'Conclua os passeios e corridas com o Luke', xp: 25, alvo: 1, ok: ds => blocosDe(ds, isLukeR).length > 0, p: ds => todosFeitos(ds, isLukeR) },
+  { id: 'sono', n: 'Dormir no horário', d: 'Marque o bloco de deitar', xp: 20, alvo: 1, ok: ds => blocosDe(ds, r => r.categoria === 'sono').length > 0, p: ds => todosFeitos(ds, r => r.categoria === 'sono') },
+  { id: 'oitenta', n: 'Dia sólido', d: 'Feche 80% da rotina', xp: 40, alvo: 80, fmt: v => v + '%', p: ds => dayStats(ds).pct }
+];
+const missoesDe = ds => pick(MISSOES.filter(m => !m.ok || m.ok(ds)), 3, 'm' + ds);
+const missaoFeita = (ds, m) => S.xp.some(x => x.id === 'missao:' + ds + ':' + m.id);
+const semanaDias = mon => [...Array(7)].map((_, i) => ymd(addD(mon, i)));
+const DESAFIOS = [
+  { id: 'treinos', n: 'Semana de atleta', d: 'Todos os treinos e corridas da semana', f: ehTreino },
+  { id: 'ingles', n: 'Imersão', d: 'Todos os blocos de inglês da semana', f: r => r.categoria === 'ingles' },
+  { id: 'luke', n: 'Parceiro do Luke', d: 'Todos os passeios e corridas com o Luke', f: isLukeR },
+  { id: 'casa', n: 'Casa em ordem', d: 'Todos os blocos de casa da semana', f: r => r.categoria === 'casa' },
+  { id: 'pomos', n: 'Maratona de foco', d: '8 pomodoros na semana', alvo: 8, p: dias => S.tempo.filter(t => t.tipo === 'pomodoro' && dias.includes(String(t.inicio).slice(0, 10))).length },
+  { id: 'tarefas', n: 'Lista andando', d: '6 tarefas concluídas na semana', alvo: 6, p: dias => S.tar.filter(t => t.status === 'feita' && dias.includes(String(t.concluida).slice(0, 10))).length },
+  { id: 'firme', n: 'Semana firme', d: '5 dias com 80% ou mais da rotina', alvo: 5, p: dias => dias.filter(ds => ds <= today() && dayStats(ds).pct >= 80).length }
+];
+const desafiosDe = mon => {
+  const dias = semanaDias(mon), wk = ymd(mon);
+  const plan = f => dias.reduce((a, ds) => a + blocosDe(ds, f).length, 0);
+  const feito = f => dias.reduce((a, ds) => a + blocosDe(ds, f).filter(r => isChk(ds, r.id)).length, 0);
+  return pick(DESAFIOS.filter(d => !d.f || plan(d.f) > 0), 3, 'w' + wk).map(d => Object.assign({}, d, { wk, alvoN: d.f ? plan(d.f) : d.alvo, prog: d.f ? feito(d.f) : d.p(dias) }));
+};
+const desafioFeito = d => S.xp.some(x => x.id === 'desafio:' + d.wk + ':' + d.id);
+const baus = () => cfg('baus') || [];
+const fechados = () => baus().filter(b => !b.aberto);
+const addChest = (id, tipo, origem) => { const b = baus(); if (b.some(x => x.id === id)) return false; b.push({ id, tipo, origem, data: today(), aberto: false, premio: '' }); setCfg('baus', b); return true; };
+const checkMissoes = () => {
+  const ds = today(); let todas = true;
+  missoesDe(ds).forEach(m => {
+    const ref = 'missao:' + ds + ':' + m.id;
+    if (S.xp.some(x => x.id === ref)) return;
+    if (m.p(ds) >= m.alvo) { award(ref, 'missao', 'Missão: ' + m.n, m.xp); setTimeout(() => { sound('conquista'); toast('Missão cumprida: ' + m.n, '+' + m.xp + ' XP'); }, 500); }
+    else todas = false;
+  });
+  if (todas && addChest('missoes:' + ds, 'comum', 'Missões de ' + fmtS(ds))) setTimeout(() => { confetti(); toast('Baú conquistado', 'As 3 missões do dia estão feitas. Abra em Recompensas.'); }, 1000);
+};
+const checkDesafios = () => {
+  const mon = monday(new Date()); let todos = true;
+  desafiosDe(mon).forEach(d => {
+    const ref = 'desafio:' + d.wk + ':' + d.id;
+    if (S.xp.some(x => x.id === ref)) return;
+    if (d.prog >= d.alvoN) { award(ref, 'desafio', 'Desafio: ' + d.n, 120); setTimeout(() => { sound('conquista'); confetti(); toast('Desafio da semana: ' + d.n, '+120 XP'); }, 600); }
+    else todos = false;
+  });
+  if (todos && addChest('semana:' + ymd(mon), 'raro', 'Desafios de ' + fmtS(ymd(mon)))) setTimeout(() => toast('Baú raro conquistado', 'Todos os desafios da semana. Abra em Recompensas.'), 1300);
+};
+const progresso = () => { checkMissoes(); checkDesafios(); checkAch(); };
+const PREMIOS = {
+  comum: [[60, 'moedas', 40, 100], [22, 'moedas', 120, 200], [12, 'escudo'], [6, 'boost']],
+  raro: [[35, 'moedas', 150, 300], [25, 'moedas', 300, 500], [22, 'escudo'], [18, 'boost']]
+};
+const abrirBau = id => {
+  const x = baus().find(y => y.id === id); if (!x || x.aberto) return null;
+  const tab = PREMIOS[x.tipo] || PREMIOS.comum; let r = Math.random() * 100, it = tab[tab.length - 1];
+  for (const t of tab) { if (r < t[0]) { it = t; break; } r -= t[0]; }
+  let txt;
+  if (it[1] === 'moedas') { const v = it[2] + Math.round(Math.random() * (it[3] - it[2])); award('bau:' + id, 'bau', 'Baú: ' + x.origem, v, true); txt = '+' + v + ' moedas'; }
+  else { const its = itens(); if (it[1] === 'escudo') { its.escudos = Math.min(5, (its.escudos || 0) + 1); txt = 'Escudo de sequência'; } else { its.boosts = (its.boosts || 0) + 1; txt = 'Dia de XP em dobro'; } setCfg('itens', its); }
+  const b = baus(), y = b.find(z => z.id === id); y.aberto = true; y.premio = txt; y.abertoEm = today(); setCfg('baus', b);
+  return { tipo: it[1], txt, bau: y };
+};
+const usarEscudo = () => {
+  const y = ymd(addD(new Date(), -1)); if (cfg('escudoCheck') === y) return; const it = itens();
+  if (y >= inicioApp() && !dayOk(y, it) && (it.escudos || 0) > 0 && streakFrom(addD(new Date(), -2)) > 0) {
+    it.escudos--; it.escudosUsados = Object.assign({}, it.escudosUsados, { [y]: true }); setCfg('itens', it);
+    setTimeout(() => toast('Escudo usado', 'Ontem ficou abaixo de 80%, mas sua sequência foi protegida.'), 900);
+  }
+  setCfg('escudoCheck', y);
+};
+const bauSvg = (tipo, w) => {
+  const raro = tipo === 'raro', c1 = raro ? '#3f6fb5' : '#b87a30', c2 = raro ? '#2a4f8a' : '#8f5a1e', c3 = raro ? '#5b8fd6' : '#c9893c';
+  return '<svg viewBox="0 0 120 100" width="' + w + '" height="' + Math.round(w * .84) + '" aria-hidden="true"><g class="brilho"><circle cx="60" cy="40" r="34" fill="' + (raro ? '#7cc8f0' : '#f2b544') + '" opacity=".35"/></g>' +
+    '<rect x="14" y="46" width="92" height="44" rx="5" fill="' + c1 + '"/><rect x="14" y="46" width="92" height="8" fill="' + c2 + '"/><path d="M14 70h92" stroke="' + c2 + '" stroke-width="4"/>' +
+    '<rect x="30" y="46" width="6" height="44" fill="#f2b544" opacity=".8"/><rect x="84" y="46" width="6" height="44" fill="#f2b544" opacity=".8"/>' +
+    '<g class="lid"><path d="M12 46V36q48-26 96 0v10z" fill="' + c3 + '"/><rect x="30" y="24" width="6" height="22" fill="#f2b544" opacity=".8"/><rect x="84" y="24" width="6" height="22" fill="#f2b544" opacity=".8"/></g>' +
+    '<rect x="53" y="42" width="14" height="18" rx="3" fill="#f2b544"/><circle cx="60" cy="50" r="2.6" fill="' + c2 + '"/></svg>';
+};
+const tier = c => c < 300 ? 'Pequena' : c < 1000 ? 'Média' : c < 3000 ? 'Grande' : 'Épica';
+const SUG = [
+  ['Café especial na padaria', 120, 'gift'], ['Episódio extra de série', 150, 'rest'], ['Sobremesa livre', 200, 'heart'],
+  ['Dormir até mais tarde no domingo', 350, 'rest'], ['Pizza no fim de semana', 450, 'gift'], ['Passeio especial com o Luke em lugar novo', 600, 'gift'],
+  ['Cinema com a Ana', 700, 'heart'], ['Brinquedo novo para o Luke', 800, 'gift'], ['Dia livre sem rotina', 1500, 'rest'],
+  ['Camisa de time', 2500, 'gift'], ['Jogo novo de videogame', 3000, 'game'], ['Fim de semana viajando', 8000, 'heart']
+];
+const lukeCard = () => {
+  const dias = [...Array(7)].map((_, i) => ymd(addD(new Date(), -i))).filter(d => d >= inicioApp());
+  const pl = dias.reduce((a, d) => a + blocosDe(d, isLukeR).length, 0), fe = dias.reduce((a, d) => a + blocosDe(d, isLukeR).filter(r => isChk(d, r.id)).length, 0);
+  const pct = pl ? Math.round(fe / pl * 100) : 0;
+  const msg = pct >= 90 ? 'Luke está radiante. Rotina de passeios impecável.' : pct >= 70 ? 'Luke está feliz, só alguns passeios ficaram para trás.' : pct >= 40 ? 'Luke está inquieto. Border collie precisa gastar energia.' : 'Luke está entediado. Bora retomar os passeios.';
+  return '<div class="card"><h2>Energia do Luke</h2><div class="row" style="flex-wrap:nowrap;gap:16px"><div class="thumb" style="width:84px;height:84px"><img alt="" src="' + (S.fotos.luke || artUrl('luke')) + '"></div><div class="sp"><div style="font-size:34px;font-weight:700;letter-spacing:-.02em">' + pct + '%</div><div class="bar" style="height:10px"><i style="width:' + pct + '%;background:#c9895c"></i></div><div class="small mut" style="margin-top:6px">' + fe + ' de ' + pl + ' passeios e corridas nos últimos 7 dias</div></div></div><p class="small" style="margin-bottom:0">' + msg + '</p></div>';
+};
 const afterDay = ds => {
   const st = dayStats(ds);
   if (st.total && st.pct === 100) { if (!S.xp.some(x => x.id === 'dia:' + ds)) { award('dia:' + ds, 'bonus', 'Dia perfeito', 50); setTimeout(() => { confetti(); sound('nivel'); toast('Dia perfeito', 'Rotina 100% concluída · +50 XP'); }, 300); } }
   else revoke('dia:' + ds);
-  checkAch();
+  progresso();
 };
 const toggleBlock = (ds, rid, el) => {
   const r = S.rot.find(x => x.id === rid); if (!r) return;
   const id = ds + '_' + rid; const i = S.chk.findIndex(c => c.id === id);
   if (i >= 0) { S.chk.splice(i, 1); del('Checkins', id); revoke('chk:' + id); sound('desfazer'); }
-  else { const c = { id, data: ds, rotinaId: rid, titulo: r.titulo, categoria: r.categoria, xp: num(r.xp), hora: ldt(new Date()) };
-    S.chk.push(c); put('Checkins', c); award('chk:' + id, 'rotina', r.titulo, num(r.xp)); sound('ok'); floatXP(el, '+' + num(r.xp) + ' XP'); }
+  else { const xpG = ds === today() ? Math.round(num(r.xp) * xMult()) : num(r.xp);
+    const c = { id, data: ds, rotinaId: rid, titulo: r.titulo, categoria: r.categoria, xp: xpG, hora: ldt(new Date()) };
+    S.chk.push(c); put('Checkins', c); award('chk:' + id, 'rotina', r.titulo, xpG); sound('ok'); floatXP(el, '+' + xpG + ' XP'); }
   afterDay(ds); render();
 };
 
@@ -582,6 +732,8 @@ const renderHud = () => {
   $('#hud').innerHTML =
     '<div class="seg" title="Tipo desta semana"><button data-act="semana" data-w="A" class="' + (w === 'A' ? 'on' : '') + '">Semana A</button><button data-act="semana" data-w="B" class="' + (w === 'B' ? 'on' : '') + '">Semana B</button></div>' +
     '<span class="chip" title="Sequência de dias com 80% ou mais">' + ic('fogo') + '<b>' + streak() + '</b> dias</span>' +
+    (xMult() > 1 ? '<span class="chip" title="Multiplicador de XP da rotina' + (boostHoje() ? ' (XP em dobro ativo)' : '') + '" style="border-color:var(--acc)">' + ic('raio') + '<b>' + fmtX(xMult()) + '</b></span>' : '') +
+    (fechados().length ? '<button class="chip" data-act="ir" data-v="premios" title="Baús para abrir" style="cursor:pointer;color:inherit;border-color:var(--warn)">' + ic('bau') + '<b>' + fechados().length + '</b></button>' : '') +
     '<span class="chip" title="Moedas para trocar por recompensas">' + ic('moeda') + '<b>' + coins() + '</b></span>' +
     '<button class="lvl" data-act="ir" data-v="premios" style="border:1px solid var(--line);color:inherit" title="' + L.into + ' de ' + L.need + ' XP para o próximo nível"><span class="n">' + L.L + '</span><span style="display:grid;gap:4px;min-width:90px;text-align:left"><span class="small">' + titulo(L.L) + '</span><span class="bar"><i style="width:' + L.pct + '%"></i></span></span></button>';
 };
@@ -598,16 +750,64 @@ const vHoje = () => {
   let hero = '';
   if (foco) { const k = ['luke', 'treino', 'corrida'].includes(foco.categoria) ? foco.categoria : null; const on = isChk(ds, foco.id);
     const falta = cur ? 'termina em ' + dur(tmin(cur.fim) - nm) : 'começa em ' + dur(tmin(nxt.inicio) - nm);
-    hero = '<div class="card hero" style="--c:' + ccor(foco.categoria) + (k ? '' : ';grid-template-columns:minmax(0,1fr)') + '"><div class="txt"><div class="lbl">' + (cur ? 'Agora' : 'A seguir') + ' · ' + esc(foco.inicio) + ' às ' + esc(foco.fim) + '</div><h2>' + esc(foco.titulo) + '</h2><div class="mut small">' + esc(cnome(foco.categoria)) + ' · ' + falta + (foco.nota ? '<br>' + esc(foco.nota) : '') + '</div><div class="row" style="margin-top:14px"><button class="btn ' + (on ? '' : 'pri') + '" data-act="tb" data-d="' + ds + '" data-id="' + esc(foco.id) + '">' + ic('check') + (on ? 'Concluído' : 'Concluir · +' + num(foco.xp) + ' XP') + '</button>' + (foco.categoria === 'ingles' || foco.categoria === 'trab' ? '<button class="btn ghost" data-act="ir" data-v="foco">' + ic('foco') + 'Pomodoro</button>' : '') + '</div></div>' + (k ? '<div class="art"><img alt="" src="' + (S.fotos[k] || artUrl(k)) + '"></div>' : '') + '</div>'; }
+    hero = '<div class="card hero" style="--c:' + ccor(foco.categoria) + (k ? '' : ';grid-template-columns:minmax(0,1fr)') + '"><div class="txt"><div class="lbl">' + (cur ? 'Agora' : 'A seguir') + ' · ' + esc(foco.inicio) + ' às ' + esc(foco.fim) + '</div><h2>' + esc(foco.titulo) + '</h2><div class="mut small">' + esc(cnome(foco.categoria)) + ' · ' + falta + (foco.nota ? '<br>' + esc(foco.nota) : '') + '</div><div class="row" style="margin-top:14px"><button class="btn ' + (on ? '' : 'pri') + '" data-act="tb" data-d="' + ds + '" data-id="' + esc(foco.id) + '">' + ic('check') + (on ? 'Concluído' : 'Concluir · +' + Math.round(num(foco.xp) * xMult()) + ' XP') + '</button>' + (foco.categoria === 'ingles' || foco.categoria === 'trab' ? '<button class="btn ghost" data-act="ir" data-v="foco">' + ic('foco') + 'Pomodoro</button>' : '') + '</div></div>' + (k ? '<div class="art"><img alt="" src="' + (S.fotos[k] || artUrl(k)) + '"></div>' : '') + '</div>'; }
   else hero = '<div class="card"><h2>Dia encerrado</h2><p class="mut">Nada mais na rotina de hoje. Hora de descansar.</p></div>';
   const tl = blocks.length ? '<ul class="tl">' + blocks.map(r => { const on = isChk(ds, r.id), now = cur && cur.id === r.id, past = tmin(r.fim) <= nm;
     return '<li class="' + (on ? 'done ' : '') + (now ? 'now ' : '') + (past ? 'past' : '') + '" style="--c:' + ccor(r.categoria) + '"><div class="tm"><b>' + esc(r.inicio) + '</b><span>' + esc(r.fim) + '</span></div><div class="blk">' + thumb(r) +
-      '<div class="bd"><div class="tt">' + esc(r.titulo) + '</div><div class="mt">' + esc(cnome(r.categoria)) + ' · ' + dur(tmin(r.fim) - tmin(r.inicio)) + ' · +' + num(r.xp) + ' XP' + (now ? ' · <b style="color:var(--acc)">agora</b>' : '') + '</div>' + (r.nota ? '<div class="nt">' + esc(r.nota) + '</div>' : '') + '</div>' +
+      '<div class="bd"><div class="tt">' + esc(r.titulo) + '</div><div class="mt">' + esc(cnome(r.categoria)) + ' · ' + dur(tmin(r.fim) - tmin(r.inicio)) + ' · +' + (isChk(ds, r.id) ? num((S.chk.find(c => c.id === ds + '_' + r.id) || r).xp) : Math.round(num(r.xp) * xMult())) + ' XP' + (now ? ' · <b style="color:var(--acc)">agora</b>' : '') + '</div>' + (r.nota ? '<div class="nt">' + esc(r.nota) + '</div>' : '') + '</div>' +
       '<button class="chk ' + (on ? 'on' : '') + '" data-act="tb" data-d="' + ds + '" data-id="' + esc(r.id) + '" aria-label="' + (on ? 'Desmarcar ' : 'Concluir ') + esc(r.titulo) + '">' + ic('check') + '</button></div></li>'; }).join('') + '</ul>'
     : '<div class="empty">Nenhum bloco para hoje. Adicione blocos em Ajustes.</div>';
   return '<div class="grid2"><div style="display:grid;gap:16px">' + hero + '<div><h2 style="font-size:17px;margin:6px 0 12px">Linha do dia</h2>' + tl + '</div></div>' +
-    '<div style="display:grid;gap:16px;position:sticky;top:16px"><div class="card"><div class="prog">' + ring(st.pct, st.pct + '%', st.done + ' de ' + st.total) + '<div class="stats"><div class="stat"><span class="mut">XP hoje</span><b>' + xpHoje + '</b></div><div class="stat"><span class="mut">Sequência</span><b>' + streak() + ' dias</b></div><div class="stat"><span class="mut">Tempo medido</span><b>' + dur(minFoco) + '</b></div><div class="stat"><span class="mut">Semana</span><b>' + weekType(new Date()) + '</b></div></div></div>' + (st.pct === 100 ? '<p class="small" style="color:var(--acc);margin:12px 0 0"><b>Dia perfeito.</b> Bônus de 50 XP garantido.</p>' : '<p class="small mut" style="margin:12px 0 0">Feche 100% para ganhar +50 XP de bônus.</p>') + '</div>' +
+    '<div style="display:grid;gap:16px;position:sticky;top:16px"><div class="card"><div class="prog">' + ring(st.pct, st.pct + '%', st.done + ' de ' + st.total) + '<div class="stats"><div class="stat"><span class="mut">XP hoje</span><b>' + xpHoje + '</b></div><div class="stat"><span class="mut">Sequência</span><b>' + streak() + ' dias</b></div><div class="stat"><span class="mut">Tempo medido</span><b>' + dur(minFoco) + '</b></div><div class="stat"><span class="mut">Multiplicador</span><b>' + fmtX(xMult()) + '</b></div></div></div>' + (st.pct === 100 ? '<p class="small" style="color:var(--acc);margin:12px 0 0"><b>Dia perfeito.</b> Bônus de 50 XP garantido.</p>' : '<p class="small mut" style="margin:12px 0 0">Feche 100% para ganhar +50 XP de bônus.</p>') + '</div>' + missCard() +
     '<div class="card"><div class="row"><h2 class="sp" style="margin:0">Tarefas para hoje</h2><button class="btn sm" data-act="nova-tarefa">' + ic('mais') + 'Nova</button></div>' + (tasks.length ? tasks.slice(0, 6).map(t => '<div class="mini-t"><button class="chk p' + t.prioridade + '" style="width:28px;height:28px;border-width:2px" data-act="tt" data-id="' + esc(t.id) + '" aria-label="Concluir tarefa">' + ic('check') + '</button><div class="sp"><div style="font-weight:700">' + esc(t.titulo) + '</div><div class="small ' + (t.prazo < ds ? 'late' : 'mut') + '">' + (t.prazo < ds ? 'Atrasada desde ' + fmtS(t.prazo) : 'Vence hoje') + ' · ' + PRI[t.prioridade].n + '</div></div></div>').join('') : '<p class="mut small" style="margin:10px 0 0">Nada vencendo hoje.</p>') + '</div></div></div>';
+};
+
+/* ---------- cartões de gamificação ---------- */
+const missCard = () => {
+  const ds = today(), ms = missoesDe(ds), feitas = ms.filter(m => missaoFeita(ds, m)).length, tudo = feitas === ms.length;
+  return '<div class="card"><div class="row"><h2 class="sp" style="margin:0">Missões do dia</h2><span class="small mut">' + feitas + ' de ' + ms.length + '</span></div>' +
+    ms.map(m => {
+      const v = m.p(ds), ok = missaoFeita(ds, m) || v >= m.alvo, sh = Math.min(v, m.alvo);
+      return '<div class="ms ' + (ok ? 'ok' : '') + '"><div class="row" style="flex-wrap:nowrap"><span class="mi">' + ic(ok ? 'check' : 'missao') + '</span><div class="sp"><b>' + esc(m.n) + '</b><div class="small mut">' + esc(m.d) + '</div></div><span class="small" style="color:var(--acc);white-space:nowrap">+' + m.xp + ' XP</span></div>' +
+        (ok ? '' : '<div class="row" style="flex-wrap:nowrap;margin-top:8px"><div class="bar sp"><i style="width:' + (sh / m.alvo * 100) + '%"></i></div><span class="small mut" style="white-space:nowrap">' + (m.fmt ? m.fmt(sh) + ' de ' + m.fmt(m.alvo) : sh + ' de ' + m.alvo) + '</span></div>') + '</div>';
+    }).join('') +
+    '<p class="small ' + (tudo ? '' : 'mut') + '" style="margin:10px 0 0;' + (tudo ? 'color:var(--warn)' : '') + '">' + (tudo ? 'Todas feitas. Seu baú está em Recompensas.' : 'Feche as 3 e ganhe um baú com prêmio surpresa.') + '</p></div>';
+};
+const bausCard = () => {
+  const f = fechados(), ab = baus().filter(b => b.aberto).slice(-4).reverse();
+  return '<div class="card"><div class="row"><h2 class="sp" style="margin:0">Baús</h2><span class="small mut">' + f.length + ' para abrir</span></div>' +
+    (f.length ? '<div class="baus">' + f.slice(0, 6).map(b => '<button class="bauc ' + b.tipo + '" data-act="abrir-bau" data-id="' + esc(b.id) + '">' + bauSvg(b.tipo, 70) + '<span class="small"><b>' + (b.tipo === 'raro' ? 'Baú raro' : 'Baú') + '</b><br><span class="mut">' + esc(b.origem) + '</span></span></button>').join('') + '</div>'
+      : '<p class="small mut" style="margin-bottom:0">Ganhe baús fechando as 3 missões do dia, subindo de nível ou cumprindo os desafios da semana (esse vale baú raro). Dentro: moedas, escudos ou XP em dobro.</p>') +
+    (ab.length ? '<div class="small mut" style="margin-top:12px">Últimos prêmios: ' + ab.map(b => esc(b.premio)).join(' · ') + '</div>' : '') + '</div>';
+};
+const itensCard = () => {
+  const it = itens(), c = coins();
+  const linha = (icn, nome, desc, qtd, preco, act, extra, travado) => '<div class="rw"><div class="ico" style="--c:var(--blue)">' + ic(icn) + '</div><div class="sp"><b>' + nome + '</b> <span class="tag">' + qtd + '</span><div class="small mut">' + desc + '</div></div>' + extra +
+    '<button class="btn sm" data-act="' + act + '" title="Comprar" ' + (c >= preco && !travado ? '' : 'disabled style="opacity:.5;cursor:not-allowed"') + '>' + ic('moeda') + preco + '</button></div>';
+  return '<div class="card"><h2>Itens</h2>' +
+    linha('escudo', 'Escudo de sequência', 'Se um dia ficar abaixo de 80%, ele é usado sozinho e a sequência continua. Máximo de 3.', 'você tem ' + (it.escudos || 0), 300, 'comprar-escudo', '', (it.escudos || 0) >= 3) +
+    linha('raio', 'XP em dobro', 'Dobra o XP dos blocos da rotina no dia em que você ativar.', 'você tem ' + (it.boosts || 0), 400, 'comprar-boost', boostHoje() ? '<span class="tag" style="--c:var(--acc)">ativo hoje</span>' : (it.boosts ? '<button class="btn sm pri" data-act="usar-boost">Ativar hoje</button>' : '')) + '</div>';
+};
+const desafiosCard = () => {
+  const mon = monday(new Date()), ds = desafiosDe(mon), feitos = ds.filter(d => desafioFeito(d) || d.prog >= d.alvoN).length;
+  return '<div class="card" style="margin-top:20px"><div class="row"><h2 class="sp" style="margin:0">Desafios da semana · ' + feitos + ' de ' + ds.length + '</h2><span class="small mut">até domingo, ' + fmtS(ymd(addD(mon, 6))) + ' · +120 XP cada · os 3 valem um baú raro</span></div><div class="ach" style="margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">' +
+    ds.map(d => {
+      const ok = desafioFeito(d) || d.prog >= d.alvoN;
+      return '<div class="ac"><div class="row" style="flex-wrap:nowrap"><div class="bdg" style="' + (ok ? 'background:var(--acc);color:#06121f' : '') + '">' + ic(ok ? 'check' : 'alvo') + '</div><b class="sp">' + esc(d.n) + '</b></div><span class="small mut">' + esc(d.d) + '</span><div class="bar"><i style="width:' + Math.min(100, d.prog / d.alvoN * 100) + '%"></i></div><span class="small" style="color:' + (ok ? 'var(--acc)' : 'var(--mut)') + '">' + (ok ? 'Cumprido · +120 XP' : Math.min(d.prog, d.alvoN) + ' de ' + d.alvoN) + '</span></div>';
+    }).join('') + '</div></div>';
+};
+const recordesCard = () => {
+  const porDia = {}; S.xp.forEach(x => { porDia[x.data] = (porDia[x.data] || 0) + num(x.xp); });
+  const best = Object.entries(porDia).sort((a, b) => b[1] - a[1])[0];
+  const it = [['Melhor sequência', bestStreak() + ' dias'], ['Maior XP num dia', best ? best[1] + ' XP · ' + fmtS(best[0]) : '0'], ['Dias perfeitos', cntRef('dia:')], ['Missões cumpridas', cntRef('missao:')], ['Desafios semanais', cntRef('desafio:')], ['Baús abertos', baus().filter(b => b.aberto).length], ['Escudos usados', Object.keys(itens().escudosUsados || {}).length], ['Pomodoros', S.tempo.filter(t => t.tipo === 'pomodoro').length]];
+  return '<div class="card"><h2>Recordes</h2>' + it.map(([a, b]) => '<div class="stat" style="padding:8px 0"><span class="mut">' + a + '</span><b>' + b + '</b></div>').join('') + '</div>';
+};
+const comprarItem = (nome, preco, fn) => {
+  if (coins() < preco) return;
+  modal('Comprar ' + nome, '<p>Trocar <b>' + preco + ' moedas</b> por <b>' + nome + '</b>?</p><p class="small mut">Você fica com ' + (coins() - preco) + ' moedas.</p>', { okLabel: 'Comprar', ok: () => {
+    const row = { id: uid('g'), recompensaId: 'item', titulo: 'Item: ' + nome, custo: preco, data: ldt(new Date()) };
+    S.res.push(row); put('Resgates', row); fn(); sound('moeda'); toast('Item comprado', nome); progresso(); render();
+  } });
 };
 
 /* ---------- Agenda ---------- */
@@ -682,7 +882,7 @@ const toggleTask = (id, el) => {
   const t = S.tar.find(x => x.id === id); if (!t) return;
   if (t.status === 'feita') { t.status = 'aberta'; t.concluida = ''; revoke('tar:' + id); sound('desfazer'); }
   else { t.status = 'feita'; t.concluida = ldt(new Date()); const xp = PRI[t.prioridade].xp; t.xp = xp; award('tar:' + id, 'tarefa', t.titulo, xp); sound('tarefa'); floatXP(el, '+' + xp + ' XP'); }
-  put('Tarefas', t); checkAch(); render();
+  put('Tarefas', t); progresso(); render();
 };
 const tarefaModal = id => {
   const t = id ? clone(S.tar.find(x => x.id === id)) : { id: uid('t'), titulo: '', notas: '', prioridade: 3, prazo: '', categoria: '', tags: '', subtarefas: [], status: 'aberta', criada: today(), concluida: '', xp: '' };
@@ -716,7 +916,7 @@ const pDone = () => {
     S.tempo.push(row); put('Tempo', row); award('pomo:' + row.id, 'pomodoro', 'Pomodoro: ' + row.atividade, 15); P.ciclo++;
     toast('Pomodoro completo', 'Hora da pausa · +15 XP'); P.mode = P.ciclo % pc.ciclos === 0 ? 'longa' : 'curta'; }
   else { toast('Pausa encerrada', 'Bora para o próximo foco.'); P.mode = 'foco'; }
-  sound('sino'); P.run = false; P.left = pLen(P.mode); pSave(); checkAch();
+  sound('sino'); P.run = false; P.left = pLen(P.mode); pSave(); progresso();
   if (pc.auto) pStart(); else render();
 };
 const CR = () => cfg('cronometro');
@@ -724,7 +924,7 @@ const crStart = (ativ, cat) => { setCfg('cronometro', { atividade: ativ || 'Sem 
 const crStop = () => { const c = CR(); if (!c) return; const fim = new Date(), min = Math.max(1, Math.round((Date.now() - c.ts) / 60000));
   const row = { id: uid('c'), atividade: c.atividade, categoria: c.categoria, inicio: c.inicio, fim: ldt(fim), minutos: min, tipo: 'cronometro', nota: '' };
   S.tempo.push(row); put('Tempo', row); setCfg('cronometro', null); const xp = Math.floor(min / 10); if (xp) award('tempo:' + row.id, 'tempo', row.atividade, xp);
-  sound('tarefa'); toast('Tempo registrado', row.atividade + ' · ' + dur(min) + (xp ? ' · +' + xp + ' XP' : '')); checkAch(); render(); };
+  sound('tarefa'); toast('Tempo registrado', row.atividade + ' · ' + dur(min) + (xp ? ' · +' + xp + ' XP' : '')); progresso(); render(); };
 const vFoco = () => {
   const pc = cfg('pomodoro'), rem = pRemain(), tot = pLen(P.mode), C = 2 * Math.PI * 120, cr = CR();
   const td = today(), seg = ymd(monday(new Date()));
@@ -773,7 +973,7 @@ const vPainel = () => {
   const mes0 = ymd(new Date(new Date().getFullYear(), new Date().getMonth(), 1)); const plano = {}, feito = {};
   for (let d = pd(mes0 > ini ? mes0 : ini); ymd(d) <= td; d = addD(d, 1)) { const ds = ymd(d); blocksFor(ds).forEach(r => { plano[r.categoria] = (plano[r.categoria] || 0) + 1; if (isChk(ds, r.id)) feito[r.categoria] = (feito[r.categoria] || 0) + 1; }); }
   return '<div class="kpis"><div class="kpi"><div class="v">' + semPct + '%</div><div class="l">rotina cumprida na semana</div></div><div class="kpi"><div class="v">' + streak() + ' <span class="small mut">dias</span></div><div class="l">sequência atual · melhor ' + bestStreak() + '</div></div><div class="kpi"><div class="v">' + xpSem + '</div><div class="l">XP ganho na semana</div></div><div class="kpi"><div class="v">' + dur(focoSem) + '</div><div class="l">tempo medido na semana</div></div></div>' +
-    '<div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"><div class="card"><h2>Rotina cumprida nos últimos 30 dias</h2><div class="cols">' + colsH + '</div><div class="row small mut" style="justify-content:space-between;margin-top:6px"><span>' + fmtS(d30[0]) + '</span><span>Barras cheias: dias com 80% ou mais</span><span>hoje</span></div></div>' +
+    '<div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">' + lukeCard() + '<div class="card"><h2>Rotina cumprida nos últimos 30 dias</h2><div class="cols">' + colsH + '</div><div class="row small mut" style="justify-content:space-between;margin-top:6px"><span>' + fmtS(d30[0]) + '</span><span>Barras cheias: dias com 80% ou mais</span><span>hoje</span></div></div>' +
     '<div class="card"><h2>Constância em 12 semanas</h2><div class="scroll"><div class="heat">' + heat + '</div></div><p class="small mut" style="margin-bottom:0">Cada quadrado é um dia, de segunda (em cima) a domingo. Mais verde, mais rotina cumprida.</p></div>' +
     '<div class="card"><h2>Como sua semana ' + weekType(seg) + ' está dividida</h2>' + Object.entries(plan).sort((a, b) => b[1] - a[1]).map(([c, m]) => '<div class="hb" style="--c:' + ccor(c) + '"><span>' + esc(cnome(c)) + '</span><span class="tr"><i style="width:' + (m / maxP * 100) + '%"></i></span><span>' + dur(m) + '</span></div>').join('') + '</div>' +
     '<div class="card"><h2>Feito no mês por categoria</h2>' + (Object.keys(plano).length ? Object.entries(plano).sort((a, b) => b[1] - a[1]).map(([c, n]) => '<div class="hb" style="--c:' + ccor(c) + '"><span>' + esc(cnome(c)) + '</span><span class="tr"><i style="width:' + ((feito[c] || 0) / n * 100) + '%"></i></span><span>' + (feito[c] || 0) + ' de ' + n + '</span></div>').join('') : '<div class="empty">Sem dados ainda.</div>') + '</div></div>';
@@ -785,10 +985,11 @@ const vPremios = () => {
   const hist = S.xp.slice().sort((a, b) => String(b.data).localeCompare(String(a.data))).slice(0, 8);
   const GANHOS = '<div class="card"><h2>Últimos ganhos</h2>' + (hist.length ? hist.map(h => '<div class="mini-t"><span class="sp">' + esc(h.descricao) + '<div class="small mut">' + fmtS(h.data) + ' · ' + esc(h.origem) + '</div></span><b style="color:var(--acc)">+' + num(h.xp) + '</b></div>').join('') : '<div class="empty">Conclua algo da rotina para começar.</div>') + '</div>';
   return '<div class="grid2"><div style="display:grid;gap:20px"><div class="card"><div class="lvlcard"><div class="lvlbig">' + L.L + '</div><div class="sp"><div class="small mut">Nível ' + L.L + '</div><div style="font-size:26px;font-weight:700">' + titulo(L.L) + '</div><div class="bar" style="height:10px;margin:10px 0 6px"><i style="width:' + L.pct + '%"></i></div><div class="small mut">' + L.into + ' de ' + L.need + ' XP para o nível ' + (L.L + 1) + ' · ' + xp + ' XP no total</div></div><div class="kpi" style="text-align:center"><div class="v" style="color:var(--warn)">' + c + '</div><div class="l">moedas</div></div></div>' +
-    '<p class="small mut" style="margin-bottom:0">Cada XP vira 1 moeda. Bloco da rotina: 5 a 30 XP · tarefa: 5 a 30 XP pela prioridade · pomodoro: 15 XP · dia perfeito: +50 XP · conquista: +100 XP.</p></div>' + GANHOS + '</div>' +
-    '<div class="card"><div class="row"><h2 class="sp" style="margin:0">Loja de recompensas</h2><button class="btn sm" data-act="rec-nova">' + ic('mais') + 'Nova</button></div><p class="small mut">Você define o prêmio e o preço. Resgate quando tiver moedas.</p>' +
-    (S.rec.length ? S.rec.slice().sort((a, b) => num(a.custo) - num(b.custo)).map(r => { const ok = c >= num(r.custo); return '<div class="rw"><div class="ico" style="--c:var(--warn)">' + ic(r.icone === 'heart' ? 'pessoas' : r.icone === 'game' ? 'livre' : r.icone === 'shoe' ? 'corrida' : r.icone === 'rest' ? 'sono' : 'presente') + '</div><div class="sp"><b>' + esc(r.titulo) + '</b><div class="small mut">' + num(r.custo) + ' moedas' + (ok ? '' : ' · faltam ' + (num(r.custo) - c)) + '</div><div class="bar" style="margin-top:6px"><i style="width:' + Math.min(100, c / num(r.custo) * 100) + '%;background:var(--warn)"></i></div></div><button class="btn sm ' + (ok ? 'pri' : '') + '" data-act="resgatar" data-id="' + esc(r.id) + '" ' + (ok ? '' : 'disabled style="opacity:.5;cursor:not-allowed"') + '>Resgatar</button><button class="ib" data-act="rec-edit" data-id="' + esc(r.id) + '" aria-label="Editar">' + ic('editar') + '</button></div>'; }).join('') : '<div class="empty">Crie sua primeira recompensa.</div>') + '</div></div>' +
+    '<p class="small mut" style="margin-bottom:0">Cada XP vira 1 moeda. Rotina: 5 a 30 XP por bloco, multiplicado pela sequência (3 dias x1,1 · 7 dias x1,25 · 14 dias x1,5 · 30 dias x2). Tarefa: 5 a 30 · pomodoro: 15 · missão: 20 a 40 · desafio semanal: 120 · dia perfeito: 50 · conquista: 100.</p></div>' + bausCard() + itensCard() + '</div>' +
+    '<div class="card"><div class="row"><h2 class="sp" style="margin:0">Loja de recompensas</h2><button class="btn sm ghost" data-act="rec-sug">' + ic('estrela') + 'Sugestões</button><button class="btn sm" data-act="rec-nova">' + ic('mais') + 'Nova</button></div><p class="small mut">Você define o prêmio e o preço. Resgate quando tiver moedas.</p>' +
+    (S.rec.length ? S.rec.slice().sort((a, b) => num(a.custo) - num(b.custo)).map(r => { const ok = c >= num(r.custo); return '<div class="rw"><div class="ico" style="--c:var(--warn)">' + ic(r.icone === 'heart' ? 'pessoas' : r.icone === 'game' ? 'livre' : r.icone === 'shoe' ? 'corrida' : r.icone === 'rest' ? 'sono' : 'presente') + '</div><div class="sp"><b>' + esc(r.titulo) + '</b> <span class="tag" style="--c:var(--warn)">' + tier(num(r.custo)) + '</span><div class="small mut">' + num(r.custo) + ' moedas' + (ok ? '' : ' · faltam ' + (num(r.custo) - c)) + '</div><div class="bar" style="margin-top:6px"><i style="width:' + Math.min(100, c / num(r.custo) * 100) + '%;background:var(--warn)"></i></div></div><button class="btn sm ' + (ok ? 'pri' : '') + '" data-act="resgatar" data-id="' + esc(r.id) + '" ' + (ok ? '' : 'disabled style="opacity:.5;cursor:not-allowed"') + '>Resgatar</button><button class="ib" data-act="rec-edit" data-id="' + esc(r.id) + '" aria-label="Editar">' + ic('editar') + '</button></div>'; }).join('') : '<div class="empty">Crie sua primeira recompensa.</div>') + '</div></div>' + desafiosCard() +
     '<div class="card" style="margin-top:20px"><h2>Conquistas · ' + Object.keys(got).length + ' de ' + ACH.length + '</h2><div class="ach">' + ACH.map(a => { const p = Math.min(a.alvo, a.p()), on = !!got[a.id]; return '<div class="ac ' + (on ? '' : 'lock') + '"><div class="bdg">' + ic(on ? a.ic : 'cadeado') + '</div><b>' + esc(a.n) + '</b><span class="small mut">' + esc(a.d) + '</span>' + (on ? '<span class="small" style="color:var(--acc)">Desbloqueada em ' + fmtS(got[a.id]) + '</span>' : '<div class="bar"><i style="width:' + (p / a.alvo * 100) + '%"></i></div><span class="small mut">' + p + ' de ' + a.alvo + '</span>') + '</div>'; }).join('') + '</div></div>' +
+    '<div class="grid2" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">' + GANHOS + recordesCard() + '</div>' +
     '<div class="card" style="margin-top:20px"><h2>Resgates</h2>' + (S.res.length ? S.res.slice().reverse().slice(0, 12).map(r => '<div class="mini-t"><span class="sp">' + esc(r.titulo) + '<div class="small mut">' + fmtS(String(r.data).slice(0, 10)) + '</div></span><b style="color:var(--warn)">−' + num(r.custo) + '</b></div>').join('') : '<div class="empty">Nenhum resgate ainda.</div>') + '</div>';
 };
 const recModal = id => {
@@ -868,6 +1069,15 @@ const ACT = {
   'tempo-manual': () => tempoModal(null),
   'tempo-edit': e => tempoModal(e.dataset.id),
   'rec-nova': () => recModal(null),
+  'rec-sug': () => modal('Sugestões de recompensa', '<p class="small mut">Toque para colocar na loja. Depois dá para editar o nome e o preço.</p>' + SUG.map((s, i) => { const tem = S.rec.some(r => r.titulo === s[0]); return '<div class="rw"><div class="sp"><b>' + esc(s[0]) + '</b><div class="small mut">' + s[1] + ' moedas · ' + tier(s[1]) + '</div></div><button type="button" class="btn sm" data-act="sug-add" data-i="' + i + '"' + (tem ? ' disabled style="opacity:.5">Na loja' : '>Adicionar') + '</button></div>'; }).join('')),
+  'sug-add': e => { const s = SUG[+e.dataset.i]; if (!s || S.rec.some(r => r.titulo === s[0])) return; const r = { id: uid('w'), titulo: s[0], custo: s[1], icone: s[2], criada: today() }; S.rec.push(r); put('Recompensas', r); e.disabled = true; e.style.opacity = .5; e.textContent = 'Na loja'; sound('ok'); render(); },
+  'abrir-bau': e => { const res = abrirBau(e.dataset.id); if (!res) return; const b = res.bau;
+    modal(b.tipo === 'raro' ? 'Baú raro' : 'Baú', '<div class="bauanim">' + bauSvg(b.tipo, 160) + '</div><div class="premio"><span class="small mut">Você ganhou</span><b>' + esc(res.txt) + '</b><span class="small mut">' + (res.tipo === 'escudo' ? 'Protege sua sequência num dia ruim. Usado sozinho.' : res.tipo === 'boost' ? 'Ative em Recompensas, no card Itens, no dia que quiser.' : 'Já estão na sua carteira.') + '</span></div>');
+    sound('desfazer'); setTimeout(() => { sound('moeda'); sound('conquista'); confetti(); }, 1350); progresso(); render(); },
+  'comprar-escudo': () => { if ((itens().escudos || 0) >= 3) return; comprarItem('Escudo de sequência', 300, () => { const it = itens(); it.escudos = (it.escudos || 0) + 1; setCfg('itens', it); }); },
+  'comprar-boost': () => comprarItem('XP em dobro', 400, () => { const it = itens(); it.boosts = (it.boosts || 0) + 1; setCfg('itens', it); }),
+  'usar-boost': () => { const it = itens(); if (!it.boosts || it.boostAtivo === today()) return; it.boosts--; it.boostAtivo = today(); setCfg('itens', it); sound('nivel'); confetti(); toast('XP em dobro ativado', 'Os blocos de hoje valem o dobro.'); render(); },
+
   'rec-edit': e => recModal(e.dataset.id),
   resgatar: e => { const r = S.rec.find(x => x.id === e.dataset.id); if (!r || coins() < num(r.custo)) return;
     modal('Resgatar recompensa', '<p>Trocar <b>' + num(r.custo) + ' moedas</b> por <b>' + esc(r.titulo) + '</b>?</p><p class="small mut">Você fica com ' + (coins() - num(r.custo)) + ' moedas.</p>', { okLabel: 'Resgatar', ok: () => { const row = { id: uid('g'), recompensaId: r.id, titulo: r.titulo, custo: num(r.custo), data: ldt(new Date()) }; S.res.push(row); put('Resgates', row); sound('moeda'); setTimeout(() => sound('conquista'), 200); confetti(); toast('Recompensa liberada', r.titulo + '. Aproveite, você mereceu.'); render(); } }); },
@@ -937,6 +1147,7 @@ const boot = async () => {
   if (!S.rec.length && !S.cfg.inicio && SEED) { S.rec = clone(SEED.Recompensas); save('upsertMany', 'Recompensas', S.rec); }
   if (!S.tar.length && !S.cfg.inicio && SEED) { S.tar = SEED.Tarefas.map(t => Object.assign(clone(t), { prioridade: num(t.prioridade), subtarefas: parse(t.subtarefas, []) })); save('upsertMany', 'Tarefas', S.tar); }
   if (!S.cfg.inicio) setCfg('inicio', today());
+  usarEscudo(); progresso();
   applyTheme();
   const h = location.hash.slice(1); let v = TT[h] ? h : null; if (!v) try { v = localStorage.getItem('mr-view'); } catch (e) {}
   UI.view = TT[v] ? v : 'hoje';
